@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kit Cardápio + QR Code de mesa — Comanda Online</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../oferta/logo.png">
+<style>
+@font-face{font-family:P;src:url(../oferta/f/Poppins-Regular.ttf);font-weight:400}
+@font-face{font-family:P;src:url(../oferta/f/Poppins-Medium.ttf);font-weight:500}
+@font-face{font-family:P;src:url(../oferta/f/Poppins-Bold.ttf);font-weight:700}
+:root{--bg:#120d0a;--card:#211813;--line:#3a2a20;--ink:#fff7ef;--mut:#c9b8a8;--ember:#ff6a13;--c:#d9480f}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 P,system-ui,sans-serif}
+.app{max-width:1180px;margin:0 auto;padding:22px 18px 60px;display:grid;grid-template-columns:420px 1fr;gap:26px;align-items:start}
+h1{font:700 26px/1.1 P;margin-bottom:4px}.sub{color:var(--mut);font-size:14px;margin-bottom:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.box>b{display:block;font-size:15px;margin-bottom:10px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,textarea,select{width:100%;background:#160f0b;border:1px solid var(--line);border-radius:12px;color:var(--ink);font:400 16px P;padding:11px 12px;min-height:46px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--ember);border-color:transparent}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;border:0;background:var(--ember);color:#fff;font:700 15px P;cursor:pointer}
+.btn.g{background:transparent;border:1px solid var(--line);color:var(--ink)}.btn.s{min-height:36px;padding:0 12px;font-size:13px}
+.btn.w{width:100%;min-height:56px;font-size:17px}
+.themes{display:flex;gap:10px}.themes button{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer}.themes button[aria-pressed=true]{border-color:#fff}
+.cat{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+.cat .hd{display:flex;gap:8px;align-items:center}
+.it{display:grid;grid-template-columns:1fr 92px 36px;gap:6px;margin-top:8px}
+.it input{min-height:40px;padding:8px 10px;font-size:15px}
+.it .d{grid-column:1/3}
+.x{width:36px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--mut);font-size:18px;cursor:pointer}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{min-height:40px;padding:0 16px;border-radius:30px;border:1px solid var(--line);background:none;color:var(--ink);font:500 14px P;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#1a120d}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+.preview{position:sticky;top:16px}
+.sheetwrap{background:#2a2019;border-radius:18px;padding:16px;max-height:calc(100vh - 120px);overflow:auto}
+/* ===== printable pages ===== */
+.page{width:210mm;min-height:297mm;background:#fff;color:#222;margin:0 auto 16px;padding:14mm 14mm;position:relative;font-family:P;box-shadow:0 10px 30px rgba(0,0,0,.4);transform-origin:top center}
+.mhead{text-align:center;border-bottom:3px solid var(--c);padding-bottom:6mm;margin-bottom:6mm}
+.mhead img{max-height:26mm;max-width:60mm;object-fit:contain;margin-bottom:3mm}
+.mhead h2{font:700 30pt/1.05 P;color:var(--c);letter-spacing:-.01em}
+.mhead p{font-size:11pt;color:#666;margin-top:2mm}
+.mcols{columns:2;column-gap:10mm}
+.mcat{break-inside:avoid;margin-bottom:7mm}
+.mcat h3{font:700 15pt P;color:#fff;background:var(--c);display:inline-block;padding:1.5mm 5mm;border-radius:3mm;margin-bottom:3mm}
+.mi{display:flex;align-items:baseline;gap:2mm;padding:1.6mm 0;break-inside:avoid}
+.mi b{font:500 11.5pt P}.mi .dots{flex:1;border-bottom:1.5px dotted #bbb;transform:translateY(-1mm)}.mi .pr{font:700 11.5pt P;color:var(--c);white-space:nowrap}
+.mdesc{font-size:9pt;color:#777;margin:-1mm 0 1mm}
+.mfoot{position:absolute;left:14mm;right:14mm;bottom:10mm;text-align:center;font-size:9pt;color:#999}
+.cards{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;height:269mm;gap:0}
+.tc{border:1px dashed #bbb;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8mm;position:relative}
+.tc .mesa{font:700 13pt P;color:#fff;background:var(--c);padding:1.5mm 6mm;border-radius:10mm;margin-bottom:5mm}
+.tc .nm{font:700 17pt/1.1 P;color:#222;margin-bottom:2mm}
+.tc .cta{font:500 11.5pt P;color:var(--c);margin-bottom:5mm}
+.tc svg{width:52mm;height:52mm}
+.tc .ft{font-size:8.5pt;color:#888;margin-top:4mm;word-break:break-all;max-width:80mm}
+.tc img.lg{max-height:12mm;max-width:40mm;object-fit:contain;margin-bottom:3mm}
+@media screen{.sheetwrap .page{zoom:.84}}
+@media screen and (max-width:980px){.app{grid-template-columns:1fr}.preview{position:static}.sheetwrap .page{zoom:.42}}
+@media print{
+ @page{size:A4;margin:0}
+ body{background:#fff}.app{display:block;padding:0;max-width:none}.ed,.tabs,.no-print{display:none!important}
+ .preview{position:static}.sheetwrap{background:none;padding:0;max-height:none;overflow:visible;border-radius:0}
+ .page{box-shadow:none;margin:0;zoom:1!important;page-break-after:always;min-height:297mm;height:297mm;overflow:hidden}
+ .page.hide{display:none}
+}
+</style></head><body>
+<div class="app">
+ <div class="ed">
+  <h1>Kit Cardápio + QR de mesa</h1>
+  <p class="sub">Preencha, confira a prévia e toque em <b>Imprimir / salvar PDF</b>. Tudo fica salvo neste aparelho.</p>
+  <div class="box"><b>1. Seu estabelecimento</b>
+   <label for="nome">Nome</label><input id="nome" placeholder="Ex.: Espetinho do Zé">
+   <label for="slogan">Frase embaixo do nome (opcional)</label><input id="slogan" placeholder="Ex.: Espetinhos na brasa desde 2015">
+   <label for="logo">Logo (opcional)</label><input id="logo" type="file" accept="image/*">
+   <label>Cor do cardápio</label><div class="themes" id="themes"></div>
+  </div>
+  <div class="box"><b>2. Cardápio</b>
+   <div id="cats"></div>
+   <button class="btn g s" type="button" id="addCat" style="margin-top:10px">+ Categoria</button>
+   <p class="note">Rodapé do cardápio (opcional):</p><input id="rodape" placeholder="Ex.: Aceitamos Pix e cartão · Taxa de serviço 10%">
+  </div>
+  <div class="box"><b>3. QR Code das mesas</b>
+   <label for="qrt">O QR Code leva para</label>
+   <select id="qrt"><option value="wa">WhatsApp para pedidos</option><option value="ig">Instagram</option><option value="wifi">Wi-Fi do estabelecimento</option><option value="link">Outro link (site, iFood, cardápio…)</option></select>
+   <div id="qrf"></div>
+   <label for="mesas">Quantas mesas?</label><input id="mesas" type="number" min="1" max="60" value="8" inputmode="numeric">
+  </div>
+  <button class="btn w" type="button" id="print">🖨️ Imprimir / salvar PDF</button>
+  <p class="note">No celular: Compartilhar › Imprimir › Salvar como PDF. No computador: escolha "Salvar como PDF" no destino.</p>
+ </div>
+ <div class="preview">
+  <div class="tabs no-print" id="vtabs"><button type="button" data-v="all" aria-pressed="true">Tudo</button><button type="button" data-v="menu">Só cardápio</button><button type="button" data-v="cards">Só plaquinhas</button></div>
+  <div class="sheetwrap" id="out"></div>
+ </div>
+</div>
+<script src="qr.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const COLORS=["#d9480f","#b0172a","#1f7a4d","#1d4ed8","#7c3aed","#222222"];
+const KEY="kit-cardapio-v1";
+let D={nome:"",slogan:"",logo:"",cor:COLORS[0],rodape:"",qrt:"wa",wa:"",ig:"",ssid:"",pass:"",link:"",mesas:8,view:"all",
+ cats:[{t:"Espetinhos",it:[{n:"Espetinho de carne",d:"",p:"9,00"},{n:"Espetinho de frango",d:"",p:"8,00"},{n:"Medalhão de frango com bacon",d:"",p:"10,00"}]},
+       {t:"Porções",it:[{n:"Mandioca frita",d:"Serve 2 pessoas",p:"22,00"},{n:"Batata frita",d:"",p:"20,00"}]},
+       {t:"Bebidas",it:[{n:"Refrigerante lata",d:"",p:"6,00"},{n:"Cerveja long neck",d:"",p:"12,00"},{n:"Suco natural",d:"Laranja ou limão",p:"8,00"}]}]};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object")D=Object.assign(D,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+
+// ---- form binding
+["nome","slogan","rodape","mesas"].forEach(k=>{const e=$(k);e.value=D[k];e.addEventListener("input",()=>{D[k]=k==="mesas"?Math.max(1,Math.min(60,parseInt(e.value)||1)):e.value;save();draw()})});
+$("themes").innerHTML=COLORS.map(c=>`<button type="button" style="background:${c}" data-c="${c}" aria-label="Cor ${c}" aria-pressed="${c===D.cor}"></button>`).join("");
+$("themes").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;D.cor=b.dataset.c;save();$("themes").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()};
+$("logo").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement("canvas"),s=Math.min(1,400/Math.max(img.width,img.height));c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);D.logo=c.toDataURL("image/png");save();draw()};img.src=r.result};r.readAsDataURL(f)};
+$("qrt").value=D.qrt;
+function qrFields(){const t=D.qrt;let h="";
+ if(t==="wa")h=`<label for="f_wa">WhatsApp com DDD</label><input id="f_wa" inputmode="tel" placeholder="(62) 99999-9999" value="${esc(D.wa)}">`;
+ if(t==="ig")h=`<label for="f_ig">@ do Instagram</label><input id="f_ig" placeholder="@seurestaurante" value="${esc(D.ig)}">`;
+ if(t==="wifi")h=`<div class="row"><div><label for="f_ssid">Nome da rede</label><input id="f_ssid" value="${esc(D.ssid)}"></div><div><label for="f_pass">Senha</label><input id="f_pass" value="${esc(D.pass)}"></div></div>`;
+ if(t==="link")h=`<label for="f_link">Link</label><input id="f_link" inputmode="url" placeholder="https://…" value="${esc(D.link)}">`;
+ $("qrf").innerHTML=h;
+ [["f_wa","wa"],["f_ig","ig"],["f_ssid","ssid"],["f_pass","pass"],["f_link","link"]].forEach(([id,k])=>{const e=$(id);if(e)e.addEventListener("input",()=>{D[k]=e.value;save();draw()})})}
+$("qrt").onchange=()=>{D.qrt=$("qrt").value;save();qrFields();draw()};qrFields();
+
+// ---- menu editor
+function cats(){
+ $("cats").innerHTML=D.cats.map((c,ci)=>`<div class="cat"><div class="hd"><input data-ct="${ci}" value="${esc(c.t)}" aria-label="Nome da categoria"><button class="x" type="button" data-dc="${ci}" aria-label="Apagar categoria">×</button></div>
+  ${c.it.map((it,ii)=>`<div class="it"><input data-ci="${ci}" data-ii="${ii}" data-f="n" value="${esc(it.n)}" placeholder="Item" aria-label="Item"><input data-ci="${ci}" data-ii="${ii}" data-f="p" value="${esc(it.p)}" placeholder="0,00" inputmode="decimal" aria-label="Preço"><button class="x" type="button" data-di="${ci}:${ii}" aria-label="Apagar item">×</button><input class="d" data-ci="${ci}" data-ii="${ii}" data-f="d" value="${esc(it.d)}" placeholder="Descrição (opcional)" aria-label="Descrição"></div>`).join("")}
+  <button class="btn g s" type="button" data-ai="${ci}" style="margin-top:8px">+ Item</button></div>`).join("")}
+$("cats").addEventListener("input",e=>{const t=e.target;if(t.dataset.ct!=null)D.cats[t.dataset.ct].t=t.value;else if(t.dataset.f)D.cats[t.dataset.ci].it[t.dataset.ii][t.dataset.f]=t.value;save();draw()});
+$("cats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.ai!=null)D.cats[b.dataset.ai].it.push({n:"",d:"",p:""});
+ else if(b.dataset.di){const[a,c]=b.dataset.di.split(":");D.cats[a].it.splice(c,1)}
+ else if(b.dataset.dc!=null){D.cats.splice(b.dataset.dc,1)}else return;save();cats();draw()});
+$("addCat").onclick=()=>{D.cats.push({t:"Nova categoria",it:[{n:"",d:"",p:""}]});save();cats();draw()};
+cats();
+
+// ---- QR
+function qrText(){const t=D.qrt;
+ if(t==="wa"){let n=(D.wa||"").replace(/\D/g,"");if(!n)return"";if(n.length<=11)n="55"+n;return"https://wa.me/"+n}
+ if(t==="ig"){const u=(D.ig||"").replace(/^@/,"").trim();return u?"https://instagram.com/"+u:""}
+ if(t==="wifi"){if(!D.ssid)return"";const e=s=>s.replace(/([\\;,:"])/g,"\\$1");return`WIFI:T:WPA;S:${e(D.ssid)};P:${e(D.pass||"")};;`}
+ return(D.link||"").trim()}
+function qrSVG(txt){if(!txt)return`<svg viewBox="0 0 10 10"><rect width="10" height="10" fill="#eee"/><text x="5" y="5.6" font-size="1.1" text-anchor="middle" fill="#999" font-family="P">preencha o QR</text></svg>`;
+ const {QRCode,ECL}=window.QRCodeLib;const q=new QRCode(-1,ECL.M);q.addData(unescape(encodeURIComponent(txt)));q.make();const n=q.getModuleCount();let p="";
+ for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))p+=`M${c+4} ${r+4}h1v1h-1z`;
+ return`<svg viewBox="0 0 ${n+8} ${n+8}" shape-rendering="crispEdges"><rect width="${n+8}" height="${n+8}" fill="#fff"/><path d="${p}" fill="#111"/></svg>`}
+const CTA={wa:"Faça seu pedido pelo WhatsApp",ig:"Siga a gente no Instagram",wifi:"Wi-Fi grátis: aponte a câmera",link:"Aponte a câmera do celular"};
+const FT=()=>D.qrt==="wifi"?(D.ssid?`Rede: ${esc(D.ssid)}${D.pass?" · Senha: "+esc(D.pass):""}`:""):D.qrt==="ig"?(D.ig?"@"+esc(D.ig.replace(/^@/,"")):""):D.qrt==="wa"?esc(D.wa):"";
+
+// ---- render pages
+function menuPages(){const logo=D.logo?`<img src="${D.logo}" alt="">`:"";
+ const body=D.cats.filter(c=>c.t||c.it.length).map(c=>`<div class="mcat"><h3>${esc(c.t)}</h3>${c.it.filter(i=>i.n).map(i=>`<div class="mi"><b>${esc(i.n)}</b><span class="dots"></span><span class="pr">${i.p?"R$ "+esc(i.p):""}</span></div>${i.d?`<div class="mdesc">${esc(i.d)}</div>`:""}`).join("")}</div>`).join("");
+ return`<div class="page pm"><div class="mhead">${logo}<h2>${esc(D.nome||"Seu estabelecimento")}</h2>${D.slogan?`<p>${esc(D.slogan)}</p>`:""}</div><div class="mcols">${body}</div>${D.rodape?`<div class="mfoot">${esc(D.rodape)}</div>`:""}</div>`}
+function cardPages(){const svg=qrSVG(qrText());const n=D.mesas||1;let out="";const logo=D.logo?`<img class="lg" src="${D.logo}" alt="">`:"";
+ for(let p=0;p<Math.ceil(n/4);p++){let cs="";for(let i=p*4+1;i<=Math.min(n,p*4+4);i++)cs+=`<div class="tc">${logo}<div class="mesa">MESA ${i}</div><div class="nm">${esc(D.nome||"Seu estabelecimento")}</div><div class="cta">${CTA[D.qrt]}</div>${svg}<div class="ft">${FT()}</div></div>`;
+  out+=`<div class="page pc"><div class="cards">${cs}</div></div>`}return out}
+function draw(){document.documentElement.style.setProperty("--c",D.cor);
+ $("out").innerHTML=(D.view!=="cards"?menuPages():"")+(D.view!=="menu"?cardPages():"")}
+$("vtabs").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;D.view=b.dataset.v;save();$("vtabs").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()};
+$("vtabs").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===D.view));
+$("print").onclick=()=>window.print();
+draw();
+}
+</script>
+</body></html>
