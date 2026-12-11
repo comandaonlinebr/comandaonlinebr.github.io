@@ -260,6 +260,11 @@ section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 900px}
  .rv{transform:translateY(22px);transition-duration:.55s}
 }
 @media(max-width:380px){.feats{grid-template-columns:1fr}.hero .phone{width:236px;height:470px}}
+.pix{display:flex;gap:18px;align-items:center;margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;text-align:left}
+.pix-i{flex:none;width:46px;height:46px;border-radius:14px;background:rgba(50,188,173,.16);color:#32bcad;display:flex;align-items:center;justify-content:center;font-size:22px}
+.pix b{display:block;font-size:17px}.pix span{color:var(--mut);font-size:15px}
+.pix .btn{flex:none;min-height:50px;padding:0 22px}
+@media(max-width:860px){.pix{flex-direction:column;text-align:center}.pix .btn{width:100%}}
 /* ===== animações ===== */
 .rv{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -458,6 +463,7 @@ section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 900px}
   <div class="qr" aria-hidden="true"></div>
   <div><b>Na hora do pagamento: Kit Cardápio + QR Code de mesa</b><span>Monte em minutos o cardápio impresso e as plaquinhas numeradas das mesas, com QR Code para o seu WhatsApp, Instagram ou Wi-Fi. É só preencher e imprimir. Você vê a oferta na página de pagamento.</span></div>
  </div>
+ <div class="pix rv"><span class="pix-i">◆</span><div><b>Prefere pagar no Pix?</b><span>Os planos acima são no cartão de crédito. Para pagar no Pix, fale com a gente no WhatsApp e receba a chave na hora.</span></div><a class="btn wa" id="pixwa" href="#" target="_blank" rel="noopener">Pagar no Pix</a></div>
  <div class="safe"><span>🔒 Sem fidelidade</span><span>↩️ 7 dias de garantia</span><span>💳 Pagamento seguro pelo Mercado Pago</span><span>💬 Suporte no WhatsApp</span></div>
 </div></section>
 
@@ -467,7 +473,7 @@ section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 900px}
   <details class="rv"><summary>Preciso comprar algum aparelho?</summary><p>Não. Funciona nos celulares que você e sua equipe já têm, Android ou iPhone. A impressora térmica é opcional.</p></details>
   <details class="rv"><summary>Preciso de internet?</summary><p>Sim, os celulares precisam de internet (Wi-Fi ou dados) para o pedido chegar na cozinha na hora.</p></details>
   <details class="rv"><summary>Como recebo o acesso depois de pagar?</summary><p>Assim que o pagamento é aprovado, você vai direto para a página de boas-vindas com o link do app. Lá você toca em "Quero meu código" e recebe a ativação pelo WhatsApp, todos os dias das 8h30 à meia-noite.</p></details>
-  <details class="rv"><summary>Como é o pagamento?</summary><p>No cartão de crédito, pelo Mercado Pago, cobrado automaticamente todo mês. Você pode cancelar quando quiser.</p></details>
+  <details class="rv"><summary>Como é o pagamento?</summary><p>No cartão de crédito, pelo Mercado Pago, cobrado automaticamente todo mês. Você pode cancelar quando quiser. Se preferir pagar no Pix, toque em "Pagar no Pix" na parte dos planos e receba a chave pelo WhatsApp.</p></details>
   <details class="rv"><summary>Quantos garçons posso colocar?</summary><p>No Básico, a equipe usa a comanda normalmente. A partir do Intermediário são celulares ilimitados conectados, sem pagar a mais por isso.</p></details>
   <details class="rv"><summary>Tem fidelidade ou multa para cancelar?</summary><p>Não. A mensalidade é mês a mês: se não quiser continuar, é só não renovar.</p></details>
   <details class="rv"><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia: se não for para você, pede o reembolso dentro desse prazo.</p></details>
@@ -496,6 +502,7 @@ const WA="5562994727541";
 const qs=location.search; // repassa utm_* para o checkout
 document.querySelectorAll("[data-plano]").forEach(a=>{const u=LINKS[a.dataset.plano];
   if(u){a.href=u+(qs?(u.includes("?")?"&":"?")+qs.slice(1):"")}else{a.href="https://api.whatsapp.com/send?phone="+WA+"&text="+encodeURIComponent("Olá! Quero assinar a Comanda Online, plano "+a.textContent.replace("Assinar o ","")+".");a.target="_blank"}});
+document.getElementById("pixwa").href="https://api.whatsapp.com/send?phone="+WA+"&text="+encodeURIComponent("Olá! Quero assinar a Comanda Online pagando no Pix. Plano: ");
 document.getElementById("wa").href="https://api.whatsapp.com/send?phone="+WA+"&text="+encodeURIComponent("Olá! Vi a página da Comanda Online e tenho uma dúvida.");
 // QR decorativo
 const q=document.querySelector(".bonus .qr");const fp=(x,y,a,b)=>{const X=x-a,Y=y-b;if(X<0||Y<0||X>6||Y>6)return null;return X===0||Y===0||X===6||Y===6||(X>1&&X<5&&Y>1&&Y<5)};
