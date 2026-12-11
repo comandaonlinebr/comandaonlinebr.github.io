@@ -48,15 +48,17 @@ h1{font:700 clamp(30px,6vw,40px)/1.1 P;text-align:center;letter-spacing:-.02em}
   <span class="k">Só para quem acabou de assinar</span>
   <h2>Kit Cardápio + QR Code de mesa</h2>
   <p>Cardápio impresso bonito e plaquinhas numeradas das mesas, com QR Code para o seu WhatsApp, Instagram ou Wi-Fi. É só preencher e imprimir.</p>
-  <div class="pr">R$ 19,90</div><p>pagamento único</p>
+  <div class="pr">R$ 19,90</div><p>pagamento único, no Pix ou no cartão</p>
   <a class="btn" id="kit" href="#" target="_blank" rel="noopener">Quero o kit</a>
+  <a class="btn g" id="kitwa" href="#" target="_blank" rel="noopener">Já paguei, quero meu kit</a>
+  <p style="margin-top:10px">Depois de pagar, toque em "Já paguei" e mande o comprovante: o kit chega pelo WhatsApp.</p>
  </div>
  <p class="small">Dúvidas? Fale com o suporte no WhatsApp: (62) 99472-7541</p>
 </div>
 <script>
 {
 /* ======= COLE AQUI o link de pagamento da Eduzz do Kit (deixe vazio para esconder a oferta) ======= */
-const LINK_KIT="";
+const LINK_KIT="https://mpago.la/1vELvWm";
 const WA="5562994727541";
 /* ================================================================================================== */
 const $=id=>document.getElementById(id);
@@ -67,6 +69,7 @@ $("fm").addEventListener("submit",e=>{e.preventDefault();const l=$("f_loja").val
  try{localStorage.setItem("co_bv",JSON.stringify({l,m}))}catch(e){}
  const t="Olá! Já paguei a Comanda Online, plano "+pl+".\nEstabelecimento: "+l+"\nE-mail do pagamento: "+m+"\nSó falta o código de ativação.";
  window.open("https://api.whatsapp.com/send?phone="+WA+"&text="+encodeURIComponent(t),"_blank","noopener")});
+document.getElementById("kitwa").href="https://api.whatsapp.com/send?phone="+WA+"&text="+encodeURIComponent("Olá! Já paguei o Kit Cardápio + QR Code de mesa (R$ 19,90). Segue o comprovante:");
 if(LINK_KIT)document.getElementById("kit").href=LINK_KIT;else document.getElementById("up").style.display="none";
 }
 </script>

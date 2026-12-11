@@ -265,6 +265,8 @@ section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 900px}
 .pix b{display:block;font-size:17px}.pix span{color:var(--mut);font-size:15px}
 .pix .btn{flex:none;min-height:50px;padding:0 22px}
 @media(max-width:860px){.pix{flex-direction:column;text-align:center}.pix .btn{width:100%}}
+.bk-b{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.bk-b .btn{min-height:48px;padding:0 20px;font-size:16px}
+@media(max-width:860px){.bk-b .btn{width:100%}}
 /* ===== animações ===== */
 .rv{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -461,7 +463,8 @@ section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 900px}
  </div>
  <div class="bonus rv" style="text-align:left">
   <div class="qr" aria-hidden="true"></div>
-  <div><b>Na hora do pagamento: Kit Cardápio + QR Code de mesa</b><span>Monte em minutos o cardápio impresso e as plaquinhas numeradas das mesas, com QR Code para o seu WhatsApp, Instagram ou Wi-Fi. É só preencher e imprimir. Você vê a oferta na página de pagamento.</span></div>
+  <div class="bk"><b>Extra: Kit Cardápio + QR Code de mesa, R$ 19,90</b><span>Monte em minutos o cardápio impresso e as plaquinhas numeradas das mesas, com QR Code para o seu WhatsApp, Instagram ou Wi-Fi. É só preencher e imprimir. Pague no Pix ou no cartão e receba o kit pelo WhatsApp.</span>
+   <div class="bk-b"><a class="btn" href="https://mpago.la/1vELvWm" target="_blank" rel="noopener">Comprar o kit</a><a class="btn ghost" id="kitwa" href="#" target="_blank" rel="noopener">Já paguei, quero meu kit</a></div></div>
  </div>
  <div class="pix rv"><span class="pix-i">◆</span><div><b>Prefere pagar no Pix?</b><span>Os planos acima são no cartão de crédito. Para pagar no Pix, fale com a gente no WhatsApp e receba a chave na hora.</span></div><a class="btn wa" id="pixwa" href="#" target="_blank" rel="noopener">Pagar no Pix</a></div>
  <div class="safe"><span>🔒 Sem fidelidade</span><span>↩️ 7 dias de garantia</span><span>💳 Pagamento seguro pelo Mercado Pago</span><span>💬 Suporte no WhatsApp</span></div>
@@ -502,6 +505,7 @@ const WA="5562994727541";
 const qs=location.search; // repassa utm_* para o checkout
 document.querySelectorAll("[data-plano]").forEach(a=>{const u=LINKS[a.dataset.plano];
   if(u){a.href=u+(qs?(u.includes("?")?"&":"?")+qs.slice(1):"")}else{a.href="https://api.whatsapp.com/send?phone="+WA+"&text="+encodeURIComponent("Olá! Quero assinar a Comanda Online, plano "+a.textContent.replace("Assinar o ","")+".");a.target="_blank"}});
+document.getElementById("kitwa").href="https://api.whatsapp.com/send?phone="+WA+"&text="+encodeURIComponent("Olá! Já paguei o Kit Cardápio + QR Code de mesa (R$ 19,90). Segue o comprovante:");
 document.getElementById("pixwa").href="https://api.whatsapp.com/send?phone="+WA+"&text="+encodeURIComponent("Olá! Quero assinar a Comanda Online pagando no Pix. Plano: ");
 document.getElementById("wa").href="https://api.whatsapp.com/send?phone="+WA+"&text="+encodeURIComponent("Olá! Vi a página da Comanda Online e tenho uma dúvida.");
 // QR decorativo
