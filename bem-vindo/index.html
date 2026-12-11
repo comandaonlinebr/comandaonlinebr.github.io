@@ -20,6 +20,10 @@ h1{font:700 clamp(30px,6vw,40px)/1.1 P;text-align:center;letter-spacing:-.02em}
 .st>div>b{display:block;font-size:18px;margin-bottom:4px}.st p b{color:var(--ink)}.st p{color:var(--mut);font-size:15px}
 .btn{display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 16px;gap:10px;min-height:56px;border-radius:14px;background:linear-gradient(180deg,#ff7a26,#e8430a);color:#fff;font:700 17px P;text-decoration:none;margin-top:12px}
 .btn.wa{background:#25d366}.btn.g{background:transparent;border:2px solid var(--line)}
+.fm label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+.fm input,.fm select{width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:#160f0b;color:var(--ink);font:400 16px P;padding:0 14px}
+.fm input:focus,.fm select:focus{outline:2px solid var(--ember);border-color:transparent}
+.fm .btn{width:100%;border:0;cursor:pointer;margin-top:16px}
 .up{margin-top:30px;border:2px dashed rgba(255,194,74,.55);background:linear-gradient(180deg,rgba(255,194,74,.1),rgba(255,194,74,.02));border-radius:22px;padding:24px;text-align:center}
 .up .k{font:700 13px P;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
 .up h2{font:700 26px/1.15 P;margin:8px 0}
@@ -29,9 +33,14 @@ h1{font:700 clamp(30px,6vw,40px)/1.1 P;text-align:center;letter-spacing:-.02em}
 </style></head><body><div class="w">
  <div class="ok">✓</div>
  <h1>Pagamento aprovado! Bem-vindo à Comanda Online 🎉</h1>
- <p class="lead">Você também recebeu tudo isso no seu e-mail. Siga os 3 passos:</p>
- <div class="st"><span class="n">1</span><div><b>Peça seu código de ativação</b><p>Toque no botão abaixo e mande a mensagem pronta com o e-mail que você usou na compra. O código chega pelo WhatsApp (todos os dias, das 8h30 à meia-noite).</p>
-  <a class="btn wa" id="ativ" href="#" target="_blank" rel="noopener">Quero meu código de ativação</a></div></div>
+ <p class="lead">Siga os 3 passos para começar a usar hoje:</p>
+ <div class="st"><span class="n">1</span><div><b>Peça seu código de ativação</b><p>Preencha abaixo e toque no botão. A mensagem já vai pronta para o nosso WhatsApp, e o código chega por lá (todos os dias, das 8h30 à meia-noite).</p>
+  <form id="fm" class="fm" autocomplete="on">
+   <label for="f_loja">Nome do estabelecimento</label><input id="f_loja" required placeholder="Ex.: Espetinho do Zé">
+   <label for="f_plano">Plano que você assinou</label><select id="f_plano"><option>Básico (R$ 15/mês)</option><option selected>Intermediário (R$ 25/mês)</option><option>Completo (R$ 50/mês)</option></select>
+   <label for="f_mail">E-mail usado no pagamento</label><input id="f_mail" type="email" inputmode="email" required placeholder="seuemail@gmail.com">
+   <button class="btn wa" type="submit">Já paguei, quero meu código</button>
+  </form></div></div>
  <div class="st"><span class="n">2</span><div><b>Abra o app e ative</b><p>Abra o link no celular do dono, toque em <b>Ativar</b> e cole o código. Depois, toque em "Adicionar à tela inicial" para virar um app.</p>
   <a class="btn g" href="https://comandaonlinebr.github.io" target="_blank" rel="noopener">Abrir a Comanda Online</a></div></div>
  <div class="st"><span class="n">3</span><div><b>Monte o cardápio e chame a equipe</b><p>Cadastre seus itens e preços e mande o link de cada função (garçom, cozinha, caixa) para a equipe pelo WhatsApp, direto do app.</p></div></div>
@@ -50,7 +59,14 @@ h1{font:700 clamp(30px,6vw,40px)/1.1 P;text-align:center;letter-spacing:-.02em}
 const LINK_KIT="";
 const WA="5562994727541";
 /* ================================================================================================== */
-document.getElementById("ativ").href="https://api.whatsapp.com/send?phone="+WA+"&text="+encodeURIComponent("Olá! Acabei de assinar a Comanda Online. Quero meu código de ativação. E-mail da compra: ");
+const $=id=>document.getElementById(id);
+const q=new URLSearchParams(location.search);const pr=(q.get("preapproval_plan_id")||q.get("plano")||"").toLowerCase();
+if(/basico/.test(pr))$("f_plano").selectedIndex=0;else if(/completo/.test(pr))$("f_plano").selectedIndex=2;
+try{const sv=JSON.parse(localStorage.getItem("co_bv")||"{}");if(sv.l)$("f_loja").value=sv.l;if(sv.m)$("f_mail").value=sv.m}catch(e){}
+$("fm").addEventListener("submit",e=>{e.preventDefault();const l=$("f_loja").value.trim(),m=$("f_mail").value.trim(),pl=$("f_plano").value;
+ try{localStorage.setItem("co_bv",JSON.stringify({l,m}))}catch(e){}
+ const t="Olá! Já paguei a Comanda Online, plano "+pl+".\nEstabelecimento: "+l+"\nE-mail do pagamento: "+m+"\nSó falta o código de ativação.";
+ window.open("https://api.whatsapp.com/send?phone="+WA+"&text="+encodeURIComponent(t),"_blank","noopener")});
 if(LINK_KIT)document.getElementById("kit").href=LINK_KIT;else document.getElementById("up").style.display="none";
 }
 </script>
